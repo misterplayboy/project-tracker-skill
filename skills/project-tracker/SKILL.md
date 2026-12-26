@@ -10,12 +10,12 @@ description: >
   /project-tracker init|plan|update|status|add-issue|add-idea.
 license: MIT
 metadata:
-  version: "1.1.0"
+  version: "1.1.1"
   author: misterplayboy
 ---
 
-**Version**: 1.1.0  
-**Last Updated**: 2026-06-07
+**Version**: 1.1.1  
+**Last Updated**: 2026-12-26
 
 ## PROJECT_STATUS.md 格式
 
@@ -263,20 +263,21 @@ questions: [{
 4. `[📌]` 下一步任务 紧跟 `[🔄]` 阶段之后，指向该阶段内最具体的下一步工作
 5. 不要手动制造矛盾状态（如两个 `[🔄]` 阶段，或已完成阶段出现在未完成阶段之后）
 
-### CLAUDE.md 集成
+### CLAUDE.md 集成（可选）
 
-首次初始化 PROJECT_STATUS.md 之后，执行以下流程:
+首次初始化 PROJECT_STATUS.md 之后，可询问用户是否在**项目根目录**的 `CLAUDE.md` 末尾追加状态文件引用。此步骤为可选，用户拒绝时跳过。
 
-1. 检查 CLAUDE.md 是否已包含 `PROJECT_STATUS.md` 引用
-2. 如果已有 → 跳过
-3. 如果不存在 → 主动询问用户:
+1. 只检查项目根目录的 `CLAUDE.md`；不要读取或修改全局配置（如 `~/.claude/CLAUDE.md`）
+2. 检查该项目 CLAUDE.md 是否已包含 `PROJECT_STATUS.md` 引用
+3. 如果已有 → 跳过
+4. 如果不存在 → 主动询问用户:
    ```
-   是否在 CLAUDE.md 中添加项目状态引用？这样每次新会话 Claude 都能自动知道去读 PROJECT_STATUS.md。
+   是否在项目的 CLAUDE.md 中添加项目状态引用？这样每次新会话 Claude 都能自动知道去读 PROJECT_STATUS.md。
    ```
-4. 用户确认后 → 在 CLAUDE.md 末尾追加:
+5. 仅在用户明确同意后 → 使用 Edit 工具在项目 CLAUDE.md 末尾追加以下文字，不覆盖已有内容:
    ```markdown
    ## 项目状态
    详见 PROJECT_STATUS.md — 包含当前方案、阶段进度、待解决问题。
    ```
-5. 使用 Edit 工具追加，不覆盖 CLAUDE.md 已有内容
-6. 如果 CLAUDE.md 不存在 → 提示用户先创建 CLAUDE.md，再添加引用
+6. 如果项目 CLAUDE.md 不存在 → 提示用户先创建 CLAUDE.md，再添加引用
+7. 不执行任何系统命令，不修改系统配置、系统服务或其他文件
